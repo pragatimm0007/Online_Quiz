@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <h1>Quiz Admin Panel</h1>
+
+    <a href="/add">➕ Add New Question</a>
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Question</th>
+            <th>Correct Answer</th>
+            <th>Action</th>
+        </tr>
+        {% for q in questions %}
+        <tr>
+            <td>{{ q.id }}</td>
+            <td>{{ q.question }}</td>
+            <td>{{ q.correct_answer }}</td>
+            <td><a href="/delete/{{ q.id }}">🗑 Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><br>
+    <hr>
+    <h2>Participants and Their Scores</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Score</th>
+        </tr>
+        {% for p in participants %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><br>
+    <a href="/generate_quiz_link">🔗 Generate Quiz Link</a>
+
+    <br><br>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    <br><br>
+    <a href="/">🏠 Back to Home</a>
+</body>
+</html>

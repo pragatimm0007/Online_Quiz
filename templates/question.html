@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Question</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body  class="quiz-background">
+    <div class="quiz-container"></div>
+    <h2>{{ question.question }}</h2>
+    <form method="POST" action="{{ url_for('submit_answer') }}">
+        <input type="hidden" name="question_id" value="{{ question.id }}">
+        <input type="radio" name="answer" value="{{ question.option1 }}" required> {{ question.option1 }}<br>
+        <input type="radio" name="answer" value="{{ question.option2 }}"> {{ question.option2 }}<br>
+        <input type="radio" name="answer" value="{{ question.option3 }}"> {{ question.option3 }}<br>
+        <input type="radio" name="answer" value="{{ question.option4 }}"> {{ question.option4 }}<br><br>
+        <button type="submit">Next ➡</button>
+    </form>
+</body>
+</html>

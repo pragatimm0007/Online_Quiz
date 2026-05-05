@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Portal - Host Access</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+<body>
+    <h1>🎓 Welcome to the Quiz Portal</h1>
+    <p>This section is for Hosts who create and manage quizzes.</p>
+
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('register_host') }}">📝 Register as Host</a><br><br>
+        <a href="{{ url_for('host_login') }}">🔐 Host Login</a>
+    </div>
+
+    <hr style="margin: 30px 0;">
+
+    <div>
+        <h3>For Participants</h3>
+        <p>If you’re a participant, please use the quiz link shared by your host.</p>
+    </div>
+</body>
+</html>
